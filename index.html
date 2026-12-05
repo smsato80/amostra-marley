@@ -146,6 +146,51 @@ footer .credit{border-top:1px solid oklch(0.9 0.015 305);padding-top:20px}
 .fx .fx-reveal{opacity:1!important;transform:none!important;transition:none!important}
 .fx-shine::after{display:none!important}
 }
+
+/* PACOTE DE IMPACTO FORTE (05/12/2026) — camada aditiva sobre o kit; identidade Marley: roxo do açaí + amarelo do logo. Esconder só existe sob html.fx2, classe adicionada via JS. */
+/* Ken Burns contido no hero + feixe de luz amarelo (uma vez, ao fim da abertura) */
+.hero-photo{position:relative}
+.hero-photo img{animation:heroIn 1.1s ease-out both,fxKb 26s ease-in-out 1.2s infinite alternate}
+@keyframes fxKb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,1%)}}
+.hero-sweep{position:absolute;top:-25%;bottom:-25%;left:0;width:32%;background:linear-gradient(100deg,transparent,oklch(0.84 0.155 88 / 0) 22%,oklch(0.84 0.155 88 / .16) 42%,oklch(0.84 0.155 88 / .34) 50%,oklch(0.84 0.155 88 / .16) 58%,transparent);transform:translateX(-240%) skewX(-8deg);pointer-events:none;z-index:2}
+.hero-photo.sweep-go .hero-sweep{animation:fxSweep 1.7s .15s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes fxSweep{to{transform:translateX(580%) skewX(-8deg)}}
+/* Split reveal por palavras com máscara */
+html.fx2 [data-split]{opacity:1;transform:none}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .03em .12em;margin:0 -.03em -.12em}
+.ww{display:inline-block;transform:translateY(112%);transition:transform .9s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*55ms);will-change:transform}
+.split-in .ww{transform:none}
+html.fx2-all .ww{transform:none!important}
+/* Marquee contínuo (itens que já existem no cardápio da página) */
+.marquee{background:var(--accent);border-top:1px solid oklch(0.32 0.09 70 / .18);border-bottom:1px solid oklch(0.32 0.09 70 / .18);overflow:hidden;padding:14px 0}
+.mq-track{display:flex;width:max-content;animation:mqMove 26s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-group{display:flex;align-items:center;flex-shrink:0}
+.mq-item{font-family:var(--font-display);font-weight:800;font-size:var(--fs-l);letter-spacing:.06em;color:var(--brand-d);white-space:nowrap;padding:0 26px}
+.mq-dia{width:8px;height:8px;background:var(--brand);transform:rotate(45deg);flex-shrink:0;opacity:.8}
+@keyframes mqMove{to{transform:translateX(-50%)}}
+/* Cortina clip-path nas fotos principais */
+html.fx2 [data-wipe]{clip-path:inset(0 100% 0 0)}
+html.fx2 [data-wipe].wipe-in{clip-path:inset(0 0 0 0);transition:clip-path 1.15s cubic-bezier(.22,.61,.36,1),opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+html.fx2-all [data-wipe]{clip-path:inset(0 0 0 0)!important}
+/* Tilt 3D sutil + brilho que segue o mouse nos cards (no toque, só o brilho) */
+.tilt{position:relative;transform-style:preserve-3d}
+.tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),oklch(0.84 0.155 88 / .20),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none;border-radius:inherit;z-index:1}
+.tilt:hover::after{opacity:1}
+.fx .fx-reveal.tilt-on{transition:opacity .7s ease,transform .18s ease-out}
+/* Linha de progresso de leitura no topo (amarelo da identidade) */
+#rdprog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),oklch(0.72 0.15 70));transform:scaleX(0);transform-origin:0 50%;z-index:1300;pointer-events:none}
+/* Pulso de brilho no botão principal */
+.btn-main{animation:fxPulse 2.8s ease-in-out infinite}
+@keyframes fxPulse{0%,100%{box-shadow:0 8px 22px rgba(30,20,50,.14)}50%{box-shadow:0 0 0 7px oklch(0.84 0.155 88 / .30),0 14px 30px rgba(30,20,50,.18)}}
+@media (prefers-reduced-motion: reduce){
+.hero-photo img{animation:heroIn 1.1s ease-out both}
+.hero-sweep{display:none}
+.mq-track{animation:none}
+.ww{transform:none;transition:none}
+html.fx2 [data-wipe]{clip-path:none}
+.btn-main{animation:none}
+}
 </style>
 <script>document.documentElement.classList.add('fx');</script>
 </head>
@@ -155,6 +200,7 @@ footer .credit{border-top:1px solid oklch(0.9 0.015 305);padding-top:20px}
 <header class="hero">
 <div class="hero-photo">
 <img src="fotos/hero.jpg" alt="Bowl de açaí da Marley Açaí numa tigela de madeira, com banana, abacaxi e granola" fetchpriority="high">
+<div class="hero-sweep" aria-hidden="true"></div>
 </div>
 <div class="hero-body">
 <div class="brand-row fx-in" style="--fxd:.05s">
@@ -177,6 +223,14 @@ footer .credit{border-top:1px solid oklch(0.9 0.015 305);padding-top:20px}
 <div class="stat fx-reveal"><strong data-count="4.6" data-decimals="1" data-final="4,6">4,6</strong><span>nota no Uber Eats</span></div>
 <div class="stat fx-reveal"><strong data-count="50" data-decimals="0" data-final="50">50</strong><span>avaliações no Uber Eats</span></div>
 <div class="stat fx-reveal"><strong data-count="9" data-decimals="0" data-final="9">9</strong><span>bowls no cardápio</span></div>
+</div>
+</div>
+
+<!-- MARQUEE (pacote de impacto: só itens que já estão no cardápio desta página) -->
+<div class="marquee" aria-label="Sabores e itens da casa">
+<div class="mq-track">
+<div class="mq-group"><span class="mq-item">Milk</span><span class="mq-dia"></span><span class="mq-item">Coco</span><span class="mq-dia"></span><span class="mq-item">Morango com iogurte</span><span class="mq-dia"></span><span class="mq-item">Maracujá</span><span class="mq-dia"></span><span class="mq-item">Cupuaçu</span><span class="mq-dia"></span><span class="mq-item">Nutella</span><span class="mq-dia"></span><span class="mq-item">Amendoim</span><span class="mq-dia"></span><span class="mq-item">Puro</span><span class="mq-dia"></span><span class="mq-item">Happy Bowl</span><span class="mq-dia"></span><span class="mq-item">Pão de queijo</span><span class="mq-dia"></span><span class="mq-item">Guaraná</span><span class="mq-dia"></span></div>
+<div class="mq-group" aria-hidden="true"><span class="mq-item">Milk</span><span class="mq-dia"></span><span class="mq-item">Coco</span><span class="mq-dia"></span><span class="mq-item">Morango com iogurte</span><span class="mq-dia"></span><span class="mq-item">Maracujá</span><span class="mq-dia"></span><span class="mq-item">Cupuaçu</span><span class="mq-dia"></span><span class="mq-item">Nutella</span><span class="mq-dia"></span><span class="mq-item">Amendoim</span><span class="mq-dia"></span><span class="mq-item">Puro</span><span class="mq-dia"></span><span class="mq-item">Happy Bowl</span><span class="mq-dia"></span><span class="mq-item">Pão de queijo</span><span class="mq-dia"></span><span class="mq-item">Guaraná</span><span class="mq-dia"></span></div>
 </div>
 </div>
 
@@ -403,6 +457,115 @@ Esta página é uma amostra criada pela SatoTech.
       counters.forEach(function(el){ io2.observe(el); });
     }
   }
+})();
+</script>
+<script>
+/* ---------- pacote de impacto forte: gatilhos (05/12/2026) ---------- */
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  root.classList.add("fx2");
+
+  /* progresso de leitura */
+  try {
+    var pb = document.createElement("div"); pb.id = "rdprog"; document.body.appendChild(pb);
+    var pTick = false;
+    function updProg(){
+      pTick = false;
+      var h = document.documentElement;
+      var max = h.scrollHeight - window.innerHeight;
+      pb.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
+    }
+    window.addEventListener("scroll", function(){ if (!pTick) { pTick = true; requestAnimationFrame(updProg); } }, {passive:true});
+    updProg();
+  } catch(e){}
+
+  /* feixe de luz amarelo do hero (uma vez, ao fim da abertura em cascata) */
+  try {
+    var heroPhoto = document.querySelector(".hero-photo");
+    function sweepGo(){ if (heroPhoto) heroPhoto.classList.add("sweep-go"); }
+    if (!reduced && heroPhoto) { setTimeout(sweepGo, 1400); setTimeout(sweepGo, 3600); }
+  } catch(e){}
+
+  /* títulos de seção: revelação por palavras com máscara */
+  var splitEls = [];
+  try {
+    document.querySelectorAll(".sec-head h2, .plans h2, .closing-body h2").forEach(function(h){
+      var idx = 0;
+      Array.prototype.slice.call(h.childNodes).forEach(function(n){
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+            var w = document.createElement("span"); w.className = "wm";
+            var inner = document.createElement("span"); inner.className = "ww";
+            inner.style.setProperty("--i", idx++); inner.textContent = part;
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          h.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== "BR") {
+          var w2 = document.createElement("span"); w2.className = "wm";
+          var inner2 = document.createElement("span"); inner2.className = "ww";
+          inner2.style.setProperty("--i", idx++);
+          inner2.appendChild(n.cloneNode(true)); w2.appendChild(inner2);
+          h.replaceChild(w2, n);
+        }
+      });
+      h.setAttribute("data-split", "1");
+      splitEls.push(h);
+    });
+  } catch(e){}
+
+  /* cortina (clip-path) nas fotos principais */
+  var wipeEls = [];
+  try {
+    document.querySelectorAll(".sec-photo, .plans .duo figure, .gallery .wide, .closing-photo").forEach(function(el){
+      el.setAttribute("data-wipe", "1"); wipeEls.push(el);
+    });
+  } catch(e){}
+
+  /* gatilhos endurecidos: observer threshold 0 + varreduras + rede final */
+  var targets = splitEls.concat(wipeEls);
+  function fire(el){
+    if (el.hasAttribute("data-split")) el.classList.add("split-in");
+    if (el.hasAttribute("data-wipe")) el.classList.add("wipe-in");
+  }
+  function inView(el){ var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+  function sweep2(){ targets.forEach(function(el){ if (inView(el)) fire(el); }); }
+  if ("IntersectionObserver" in window && !reduced) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if (en.isIntersecting) { fire(en.target); io2.unobserve(en.target); } });
+    }, {threshold: 0});
+    targets.forEach(function(el){ io2.observe(el); });
+  }
+  if (reduced) { targets.forEach(fire); root.classList.add("fx2-all"); }
+  sweep2();
+  window.addEventListener("load", sweep2);
+  setTimeout(sweep2, 1800);
+  setTimeout(sweep2, 4000);
+  setTimeout(function(){ root.classList.add("fx2-all"); targets.forEach(fire); }, 7000);
+
+  /* tilt 3D sutil + brilho que segue o mouse nos cards (no toque, só o brilho) */
+  try {
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    document.querySelectorAll(".care-item, .gallery figure, .duo figure").forEach(function(card){
+      card.classList.add("tilt");
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", (x * 100) + "%");
+        card.style.setProperty("--my", (y * 100) + "%");
+        if (fine && !reduced && card.classList.contains("fx-on")) {
+          card.classList.add("tilt-on");
+          card.style.transform = "perspective(800px) rotateX(" + ((0.5 - y) * 6).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 8).toFixed(2) + "deg)";
+        }
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+    });
+  } catch(e){}
 })();
 </script>
 </body>
